@@ -12,7 +12,9 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = (await getWiki()).playerById.get(id);
-  return p ? { title: p.ign, description: `${p.ign}, BGMI player.` } : { title: "Not found" };
+  if (!p) return { title: "Not found" };
+  const d = `${p.ign}${p.real_name ? ` (${p.real_name})` : ""}, BGMI esports player: team, awards and results.`;
+  return { title: p.ign, description: d, alternates: { canonical: `/players/${p.id}` }, openGraph: { title: `${p.ign} | ZonePedia`, description: d, url: `/players/${p.id}` }, twitter: { card: "summary_large_image", title: `${p.ign} | ZonePedia`, description: d } };
 }
 
 export default async function PlayerPage({ params }: Props) {

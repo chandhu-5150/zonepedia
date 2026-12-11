@@ -14,7 +14,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const T = (await getWiki()).tourById.get(id);
-  return T ? { title: T.name, description: T.outcome } : { title: "Not found" };
+  return T ? { title: T.name, description: T.outcome, alternates: { canonical: `/tournaments/${T.id}` }, openGraph: { title: `${T.name} results | ZonePedia`, description: T.outcome, url: `/tournaments/${T.id}` }, twitter: { card: "summary_large_image", title: `${T.name} results | ZonePedia`, description: T.outcome } } : { title: "Not found" };
 }
 
 export default async function TournamentPage({ params }: Props) {

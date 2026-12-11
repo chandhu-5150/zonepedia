@@ -4,6 +4,7 @@ import { Hind, Rajdhani } from "next/font/google";
 import Nav from "@/components/Nav";
 import Search from "@/components/Search";
 import { getWiki } from "@/lib/data";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { SearchItem } from "@/lib/types";
 import "./globals.css";
 
@@ -11,8 +12,14 @@ const rajdhani = Rajdhani({ subsets: ["latin"], weight: ["600", "700"], variable
 const hind = Hind({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-hind" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "ZonePedia: BGMI Esports Wiki", template: "%s | ZonePedia" },
-  description: "Fan wiki for Indian BGMI esports: BGIS, BMPS, BMSD and BMIC results, teams, players, transfers and KIE rankings.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url: "/", title: "ZonePedia: BGMI Esports Wiki", description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "ZonePedia: BGMI Esports Wiki", description: SITE_DESCRIPTION },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export const revalidate = 60;

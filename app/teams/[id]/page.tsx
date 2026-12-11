@@ -15,7 +15,9 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const t = (await getWiki()).teamById.get(id);
-  return t ? { title: t.name, description: `${t.name} BGMI results, roster and titles.` } : { title: "Not found" };
+  if (!t) return { title: "Not found" };
+  const d = `${t.name} BGMI esports results, roster, titles and transfers.`;
+  return { title: t.name, description: d, alternates: { canonical: `/teams/${t.id}` }, openGraph: { title: `${t.name} | ZonePedia`, description: d, url: `/teams/${t.id}` }, twitter: { card: "summary_large_image", title: `${t.name} | ZonePedia`, description: d } };
 }
 
 const EventLink = ({ h }: { h: History }) => (h.tournament_id ? <Link href={`/tournaments/${h.tournament_id}`}>{h.event}</Link> : <>{h.event}</>);
