@@ -106,7 +106,9 @@ img.em { object-fit: contain; }
 .card:hover { border-color: var(--acc); }
 .card .top { display: flex; gap: 12px; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 16px; }
-.bars .r { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 4em; gap: 10px; align-items: center; padding: 7px 0; }
+.bars .r { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(48px, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; }
+.bars .r > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .r .n { min-width: 3.2em; }
 .bars .b { height: 20px; background: var(--acc); border-radius: 2px; }
 .crumb { font-size: 14px; margin: 0 0 10px; color: var(--mute); }
 .ctl { font: 16px var(--text); padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); min-height: 44px; width: 100%; }
